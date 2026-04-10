@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Examen Inglés Final</title>
+<style>
+body{font-family:Arial;background:linear-gradient(135deg,#7f7fd5,#86a8e7,#91eae4);padding:20px}
+.container{background:white;padding:22px;border-radius:18px;max-width:950px;margin:auto}
+h1{text-align:center}
+.question{margin:15px 0;padding:14px;border-radius:12px;background:#f6f8ff}
+input{padding:6px;border:2px solid #cbd5e1;border-radius:8px;width:150px;text-align:center}
+.red{color:red;font-weight:bold}
+button{padding:10px;margin:10px;border:none;border-radius:10px;cursor:pointer}
+.correct{background:#c8f7c5}
+.wrong{background:#f7c5c5}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>Examen Inglés Final</h1>
+
+<div id="quiz"></div>
+
+<button onclick="check()">Revisar</button>
+<button onclick="answers()">Respuestas</button>
+<h2 id="score"></h2>
+
+</div>
+
+<script>
+
+// PRIMERA PARTE 1-18
+const profesiones = [
+"doctor","journalist","chef","police officer","pilot","architect","waiter","secretary",
+"businessman","teacher","dentist","singer","dancer","photographer","engineer","electrician",
+"hospital","restaurant"
+];
+
+// SEGUNDA PARTE ORACIONES
+const oraciones = [
+{text:"He works at a hospital.",a:"doctor"},
+{text:"He works at a company.",a:"journalist"},
+{text:"He works at a restaurant.",a:"chef"},
+{text:"He works at a police station.",a:"police officer"},
+{text:"He works at an airport.",a:"pilot"},
+{text:"He works at an office.",a:"architect"},
+{text:"He works at a restaurant.",a:"waiter"},
+{text:"He works at an office.",a:"secretary"},
+{text:"He works at a company.",a:"businessman"},
+{text:"She works at a school.",a:"teacher"},
+{text:"He works at a clinic.",a:"dentist"},
+{text:"He works on a stage.",a:"singer"},
+{text:"He works in a theater.",a:"dancer"},
+{text:"He works in a studio.",a:"photographer"},
+{text:"He works at a company.",a:"engineer"},
+{text:"He works in a house.",a:"electrician"}
+];
+
+const quiz=document.getElementById("quiz");
+
+// PARTE 1
+profesiones.forEach((p,i)=>{
+let div=document.createElement("div");
+div.className="question";
+div.innerHTML=`<strong>${i+1}. Escribe en inglés: ${p}</strong><br>
+<input id="p${i}">`;
+quiz.appendChild(div);
+});
+
+// PARTE 2
+oraciones.forEach((item,i)=>{
+let div=document.createElement("div");
+div.className="question";
+div.innerHTML=`<strong>${i+19}. ${item.text.replace(item.text.split(" ")[3],"")}</strong>
+<br>He is a <input class="red" id="o${i}">`;
+quiz.appendChild(div);
+});
+
+function check(){
+let score=0,total=0;
+
+// PARTE 1
+profesiones.forEach((p,i)=>{
+total++;
+let input=document.getElementById(`p${i}`);
+if(input.value.toLowerCase().trim()===p){
+input.className="correct";
+score++;
+}else{
+input.className="wrong";
+}
+});
+
+// PARTE 2
+oraciones.forEach((item,i)=>{
+total++;
+let input=document.getElementById(`o${i}`);
+if(input.value.toLowerCase().trim()===item.a){
+input.className="red correct";
+score++;
+}else{
+input.className="red wrong";
+}
+});
+
+document.getElementById("score").innerText="Puntaje: "+score+"/"+total;
+}
+
+function answers(){
+profesiones.forEach((p,i)=>{
+document.getElementById(`p${i}`).value=p;
+});
+oraciones.forEach((item,i)=>{
+document.getElementById(`o${i}`).value=item.a;
+});
+}
+
+</script>
+
+</body>
+</html>
